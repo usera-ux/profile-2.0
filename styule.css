@@ -1,0 +1,214 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f5f7;
+  color: #1f2937;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: #1f2937; /* тёмно-серый синий */
+  color: #ffffff;
+  padding: 70px 20px 100px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  border-radius: 0 0 20px 20px;
+}
+
+header img.profile-photo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f9fafb;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  position: absolute;
+  left: 50%;
+  bottom: -65px;
+  transform: translateX(-50%);
+  transition: transform 0.4s ease;
+}
+
+header img.profile-photo:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 32px;
+  padding-top: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== NAVIGATION ===== */
+nav ul {
+  list-style: none;
+  background-color: #374151;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 90px 0 0;
+  border-radius: 10px 10px 0 0;
+}
+
+nav ul li {
+  margin: 10px 20px;
+}
+
+nav ul li a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+  position: relative;
+  padding: 6px 8px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #60a5fa; /* строгий акцент — синий */
+  transition: width 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+  color: #ffffff;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 60px 25px;
+  max-width: 950px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+.section-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== PROJECTS ===== */
+.project {
+  border: 1px solid #d1d5db;
+  padding: 28px;
+  margin-bottom: 30px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.project h3 {
+  margin-top: 0;
+  font-size: 21px;
+  color: #111827;
+}
+
+.project a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #ffffff;
+  background: #2563eb; /* строгий тёмно-синий */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.project a:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.slide-in {
+  animation: slideIn 1.2s ease forwards;
+}
+
+.zoom-in {
+  animation: zoomIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  header img.profile-photo {
+    width: 100px;
+    height: 100px;
+    bottom: -50px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 70px;
+  }
+
+  nav ul li {
+    margin: 8px 0;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 40px 18px;
+  }
+
+  .project h3 {
+    font-size: 19px;
+  }
+
+  .project a {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
